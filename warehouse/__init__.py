@@ -3,6 +3,7 @@ from typing import Any
 
 from flask import Flask
 
+from .api import api_bp
 from .cli import register_cli
 from .config import Config
 from .extensions import db, migrate
@@ -31,6 +32,7 @@ def create_app(test_config: dict[str, Any] | type | None = None) -> Flask:
     migrate.init_app(app, db)
 
     app.register_blueprint(views_bp)
+    app.register_blueprint(api_bp)
     register_cli(app)
 
     return app
